@@ -46,12 +46,16 @@ import com.example.componentkit.ui.components.StatusChip
 fun ComponentShowcaseScreen(
     dynamicColor: Boolean,
     onDynamicColorChange: (Boolean) -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    initialName: String = "",
+    initialStatus: ChipStatus = ChipStatus.Pending,
+    initialCardExpanded: Boolean = true,
+    initialSearchQuery: String = ""
 ) {
-    var name by rememberSaveable { mutableStateOf("") }
-    var currentStatus by rememberSaveable { mutableStateOf(ChipStatus.Pending) }
-    var isCardExpanded by rememberSaveable { mutableStateOf(true) }
-    var searchQuery by rememberSaveable { mutableStateOf("") }
+    var name by rememberSaveable { mutableStateOf(initialName) }
+    var currentStatus by rememberSaveable { mutableStateOf(initialStatus) }
+    var isCardExpanded by rememberSaveable { mutableStateOf(initialCardExpanded) }
+    var searchQuery by rememberSaveable { mutableStateOf(initialSearchQuery) }
 
     val isDynamicColorSupported = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
     val displayName = if (name.isNotBlank()) name else "student"

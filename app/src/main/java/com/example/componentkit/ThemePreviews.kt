@@ -175,3 +175,59 @@ fun KitSearchBarPreview() {
         }
     }
 }
+
+@Preview(name = "Showcase Light Mode", showBackground = true, heightDp = 800)
+@Composable
+fun ShowcaseLightModePreview() {
+    AppTheme(darkTheme = false, dynamicColor = false) {
+        com.example.componentkit.ui.showcase.ComponentShowcaseScreen(
+            dynamicColor = false,
+            onDynamicColorChange = {},
+            initialName = "Juan",
+            initialStatus = ChipStatus.Active,
+            initialCardExpanded = false
+        )
+    }
+}
+
+@Preview(name = "Showcase Dark Mode", showBackground = true, uiMode = Configuration.UI_MODE_NIGHT_YES, heightDp = 800)
+@Composable
+fun ShowcaseDarkModePreview() {
+    AppTheme(darkTheme = true, dynamicColor = false) {
+        com.example.componentkit.ui.showcase.ComponentShowcaseScreen(
+            dynamicColor = true,
+            onDynamicColorChange = {},
+            initialName = "Juan",
+            initialStatus = ChipStatus.Active,
+            initialCardExpanded = false
+        )
+    }
+}
+
+@Preview(name = "Showcase Dynamic Color", showBackground = true, heightDp = 800)
+@Composable
+fun ShowcaseDynamicColorPreview() {
+    AppTheme(darkTheme = false, dynamicColor = true) {
+        com.example.componentkit.ui.showcase.ComponentShowcaseScreen(
+            dynamicColor = true,
+            onDynamicColorChange = {},
+            initialName = "Juan",
+            initialStatus = ChipStatus.Active,
+            initialCardExpanded = false
+        )
+    }
+}
+
+@Preview(name = "Showcase Card Expanded", showBackground = true, heightDp = 800)
+@Composable
+fun ShowcaseCardExpandedPreview() {
+    AppTheme(darkTheme = false, dynamicColor = false) {
+        com.example.componentkit.ui.showcase.ComponentShowcaseScreen(
+            dynamicColor = false,
+            onDynamicColorChange = {},
+            initialName = "Juan",
+            initialStatus = ChipStatus.Active,
+            initialCardExpanded = true
+        )
+    }
+}
